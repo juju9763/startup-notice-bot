@@ -1,0 +1,45 @@
+name: daily-post
+on:
+  schedule:
+    - cron: "0 23 * * *"      # 매일 08:00 (한국시간)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true면 게시 없이 수집·카드 생성만 시험"
+        default: "false"
+permissions:
+  contents: write
+concurrency: daily-post
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
+      - run: pip install -r requirements.txt
+      - name: Run
+        env:
+          DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+          BIZINFO_KEY: ${{ secrets.BIZINFO_KEY }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          PUBLIC_IMAGE_BASE_URL: https://raw.githubusercontent.com/${{ github.repository }}/main/images
+          FONT_PATH: /usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc
+          BRAND_HANDLE: "@startup_notice_kr"
+          BRAND_NAME: 창업공고 알림
+          DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
+        run: python main.py run
+      - name: Save state (notice history)
+        if: ${{ github.event.inputs.dry_run != 'true' }}
+        run: |
+          git config user.name startup-notice-bot
+          git config user.email noreply@users.noreply.github.com
+          git add data/notices.db
+          git diff --cached --quiet || git commit -m "update notice history"
+          git pull --rebase -q
+          git push -q

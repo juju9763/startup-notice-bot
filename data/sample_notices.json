@@ -1,0 +1,103 @@
+[
+  {
+    "source": "K-Startup",
+    "source_id": "SAMPLE-1",
+    "title": "2027년 예비창업패키지 예비창업자 모집 공고 (일반 분야)",
+    "org": "창업진흥원",
+    "category": "사업화",
+    "target": "공고일 기준 사업자 등록(개인·법인)이 없는 예비창업자",
+    "region": "전국",
+    "summary": "창업 아이템 개발에 필요한 사업화 자금 최대 1억 원(평균 5천만 원) 지원, 창업 교육 및 전담 멘토링 제공. 시제품 제작, 지식재산권 취득, 마케팅 등에 활용 가능하며 협약 기간은 약 8개월입니다.",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-20",
+    "url": "https://www.k-startup.go.kr",
+    "hashtags": []
+  },
+  {
+    "source": "기업마당",
+    "source_id": "SAMPLE-2",
+    "title": "[전남] 2027년 여성 초기창업기업 성장지원 프로그램 참여기업 모집",
+    "org": "전남창조경제혁신센터",
+    "category": "멘토링·컨설팅",
+    "target": "전남 소재 창업 3년 이내 여성 대표 기업",
+    "region": "전남",
+    "summary": "기업당 최대 2천만 원 사업화 바우처, 투자 유치 IR 코칭, 판로 개척 지원.",
+    "start_date": "2026-11-25",
+    "end_date": "2026-12-05",
+    "url": "https://www.bizinfo.go.kr",
+    "hashtags": [
+      "여성기업",
+      "전남"
+    ]
+  },
+  {
+    "source": "K-Startup",
+    "source_id": "SAMPLE-3",
+    "title": "2027 글로벌 스타트업 해외 박람회(CES) 공동관 참가기업 모집",
+    "org": "창업진흥원",
+    "category": "판로·해외진출",
+    "target": "창업 7년 이내 기업 중 해외 진출을 희망하는 기업",
+    "region": "전국",
+    "summary": "CES 2027 한국 스타트업 공동관 부스 제공, 항공·숙박비 일부 지원, 현지 바이어 매칭 및 IR 피칭 기회 제공.",
+    "start_date": "2026-11-28",
+    "end_date": "2026-12-15",
+    "url": "https://www.k-startup.go.kr",
+    "hashtags": []
+  },
+  {
+    "source": "기업마당",
+    "source_id": "S4",
+    "title": "2027년 청년 창업기업 고용지원 인건비 지원사업",
+    "org": "경기도경제과학진흥원",
+    "category": "인력",
+    "target": "경기 소재 창업 7년 이내 기업, 만 39세 이하 신규 채용",
+    "region": "경기",
+    "summary": "신규 채용 청년 1인당 월 최대 150만원 × 12개월 인건비 지원.",
+    "start_date": "2026-12-01",
+    "end_date": "2026-12-28",
+    "url": "https://www.bizinfo.go.kr",
+    "hashtags": []
+  },
+  {
+    "source": "K-Startup",
+    "source_id": "S5",
+    "title": "2027 창업보육센터 입주기업 모집 (상반기)",
+    "org": "충북대학교 창업지원단",
+    "category": "시설·공간·보육",
+    "target": "예비창업자 및 창업 3년 이내 기업",
+    "region": "충북",
+    "summary": "독립 사무실 월 10만원대 임대, 전담 매니저 보육, 투자사 연계.",
+    "start_date": "2026-11-30",
+    "end_date": "2026-12-12",
+    "url": "https://www.k-startup.go.kr",
+    "hashtags": []
+  },
+  {
+    "source": "K-Startup",
+    "source_id": "S6",
+    "title": "2027년 초기창업패키지 창업기업 모집 공고",
+    "org": "창업진흥원",
+    "category": "사업화",
+    "target": "창업 3년 이내 기업",
+    "region": "전국",
+    "summary": "사업화 자금 최대 1억 원 지원, 특화 프로그램 및 투자 연계.",
+    "start_date": "2026-12-02",
+    "end_date": "2026-12-23",
+    "url": "https://www.k-startup.go.kr",
+    "hashtags": []
+  },
+  {
+    "source": "K-Startup",
+    "source_id": "S7",
+    "title": "2026 부산 스타트업 데모데이 IR 참가기업 모집",
+    "org": "부산창조경제혁신센터",
+    "category": "행사·네트워크",
+    "target": "부산·경남 소재 창업 7년 이내 기업",
+    "region": "부산",
+    "summary": "VC·AC 대상 IR 발표 기회, 우수기업 시상금 최대 500만원.",
+    "start_date": "2026-11-27",
+    "end_date": "2026-12-08",
+    "url": "https://www.k-startup.go.kr",
+    "hashtags": []
+  }
+]
