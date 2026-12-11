@@ -1,6 +1,7 @@
 """공고 1건 → 인스타 카드뉴스 이미지 3장 (1080x1350, 4:5 세로형)."""
 from datetime import date
 from pathlib import Path
+import os
 from typing import List
 
 from PIL import Image, ImageDraw, ImageFont
@@ -64,6 +65,8 @@ _NOTO = {"regular": "Regular", "medium": "Medium", "semibold": "Bold", "bold": "
 def font(size, weight="regular"):
     if "NotoSansCJK" in config.FONT_PATH:           # 리눅스(GitHub Actions): 굵기별 파일, 한국어는 index 1
         path = config.FONT_PATH.replace("Regular", _NOTO[weight])
+        if not os.path.exists(path):
+            path = config.FONT_PATH.replace("Regular", "Bold" if weight in ("semibold", "bold") else "Regular")
         return ImageFont.truetype(path, size, index=1)
     return ImageFont.truetype(config.FONT_PATH, size, index=_WEIGHT[weight])
 
