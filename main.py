@@ -80,7 +80,7 @@ def sample():
         make_post(n)
 
 
-def run(per_day=3):
+def run(per_day=8):
     collect()
     fresh = store.recent(hours=12)               # 이번 실행에서 새로 모은 공고만 (어제 모음과 겹치지 않게)
     if fresh:
