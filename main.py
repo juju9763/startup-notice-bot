@@ -80,10 +80,10 @@ def sample():
         make_post(n)
 
 
-def run(per_day=8):
+def run(per_day=20):
     collect()
     fresh = store.recent(hours=12)               # 이번 실행에서 새로 모은 공고만 (어제 모음과 겹치지 않게)
-    if fresh:
+    if fresh and not os.getenv("SKIP_DIGEST"):
         publish(*make_digest(fresh))
     for n in store.pending(limit=per_day):
         publish(*make_post(n))

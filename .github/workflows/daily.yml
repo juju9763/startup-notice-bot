@@ -7,6 +7,9 @@ on:
       dry_run:
         description: "true면 게시 없이 수집·카드 생성만 시험"
         default: "false"
+      skip_digest:
+        description: "true면 요약 게시물은 건너뛰고 공고 카드만 올림"
+        default: "false"
 permissions:
   contents: write
 concurrency: daily-post
@@ -33,6 +36,7 @@ jobs:
           TZ: Asia/Seoul
           BRAND_HANDLE: "@startup_notice_kr"
           BRAND_NAME: 창업공고 알림
+          SKIP_DIGEST: ${{ github.event.inputs.skip_digest == 'true' && '1' || '' }}
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
         run: python main.py run
       - name: Save state (notice history)
