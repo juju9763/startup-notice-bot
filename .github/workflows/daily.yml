@@ -1,7 +1,7 @@
 name: daily-post
 on:
   schedule:
-    - cron: "0 23 * * *"      # 매일 08:00 (한국시간)
+    - cron: "0 23,3,7,11 * * *"   # 매일 08:00·12:00·16:00·20:00 (한국시간), 회당 5개 = 하루 20개
   workflow_dispatch:
     inputs:
       dry_run:
@@ -40,7 +40,7 @@ jobs:
           DRY_RUN: ${{ github.event.inputs.dry_run == 'true' && '1' || '' }}
         run: python main.py run
       - name: Save state (notice history)
-        if: ${{ github.event.inputs.dry_run != 'true' }}
+        if: ${{ always() && github.event.inputs.dry_run != 'true' }}
         run: |
           git config user.name startup-notice-bot
           git config user.email noreply@users.noreply.github.com
