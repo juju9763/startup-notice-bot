@@ -130,5 +130,5 @@ def text(notices: List[Notice], today=None) -> str:
 
 def caption(notices: List[Notice], today=None) -> str:
     body = text(notices, today)
-    tags = "#창업 #창업지원사업 #정부지원사업 #예비창업자 #초기창업 #스타트업 #지원사업공고 #창업정보 #오늘의공고"
+    tags = "#창업 #창업지원사업 #정부지원사업 #예비창업자 #오늘의공고"
     return (body + "\n\n" + tags)[:2200]

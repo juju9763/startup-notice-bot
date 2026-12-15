@@ -1,7 +1,7 @@
 name: daily-post
 on:
   schedule:
-    - cron: "0 23,3,7,11 * * *"   # 매일 08:00·12:00·16:00·20:00 (한국시간), 회당 5개 = 하루 20개
+    - cron: "0 23 * * *"          # 하루 1번, 08:00 (한국시간). GitHub 사정으로 늦어질 수 있음
   workflow_dispatch:
     inputs:
       dry_run:

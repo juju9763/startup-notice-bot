@@ -23,8 +23,8 @@ KEYWORD_TAGS = {
 }
 
 
-def hashtags(n: Notice, limit=20):
-    tags = list(BASE_TAGS)
+def hashtags(n: Notice, limit=5):
+    tags = BASE_TAGS[:1] + BASE_TAGS[2:3] + BASE_TAGS[4:5]   # 창업, 창업지원사업, 예비창업자
     text = " ".join([n.title, n.category, n.target, n.summary])
     for kw, tag in KEYWORD_TAGS.items():
         if kw in text:
@@ -33,6 +33,7 @@ def hashtags(n: Notice, limit=20):
         tags.append(t.replace(" ", "").lstrip("#"))
     if n.region and n.region != "전국":
         tags.append(n.region.split(",")[0].strip().replace(" ", "") + "창업")
+    tags += BASE_TAGS                                 # 남는 자리는 기본 태그로 채움
     seen, out = set(), []
     for t in tags:
         if t and t not in seen:

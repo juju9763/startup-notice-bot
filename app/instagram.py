@@ -41,6 +41,17 @@ def _wait_ready(container_id, tries=20):
     raise RuntimeError("이미지 처리 시간 초과")
 
 
+def was_published(caption: str) -> bool:
+    """최근 게시물에 같은 캡션이 있는지 확인 (오류 응답이 와도 게시되는 경우가 있음)."""
+    try:
+        time.sleep(15)
+        r = requests.get(f"{GRAPH}/{config.IG_USER_ID}/media", params={
+            "fields": "caption", "limit": 10, "access_token": config.IG_ACCESS_TOKEN}, timeout=30).json()
+        return any((m.get("caption") or "")[:100] == caption[:100] for m in r.get("data", []))
+    except Exception:
+        return False
+
+
 def publish_carousel(image_urls: List[str], caption: str) -> str:
     """이미지 주소 목록 + 캡션 → 게시물 ID."""
     uid = config.IG_USER_ID

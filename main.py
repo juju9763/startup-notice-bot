@@ -9,7 +9,7 @@ import json
 import logging
 import os
 import sys
-from datetime import date, datetime
+from datetime import date
 
 from app import config, store, cardnews, caption, instagram, digest, hosting
 from app.collectors import ALL_COLLECTORS
@@ -80,20 +80,28 @@ def sample():
         make_post(n)
 
 
-def run(per_run=5):
+PAUSE_UNTIL = date(2026, 12, 18)    # 인스타 차단이 풀리길 기다리는 중. 이 날짜부터 다시 게시
+
+
+def run(per_run=0):                 # 당분간 요약 1개만. 안 막히면 1씩 올리기
+    if date.today() < PAUSE_UNTIL and not os.getenv("DRY_RUN"):
+        log.info(f"게시 쉬는 중: {PAUSE_UNTIL}부터 다시 시작")
+        return
     collect()
     fresh = store.recent(hours=12)               # 이번 실행에서 새로 모은 공고만 (어제 모음과 겹치지 않게)
-    morning = datetime.now().hour < 10             # 요약 게시물은 아침(첫 실행)에만
-    if fresh and morning and not os.getenv("SKIP_DIGEST"):
+    if fresh and not os.getenv("SKIP_DIGEST"):
         try:
             publish(*make_digest(fresh))
         except Exception as e:
             log.error(f"요약 게시 실패: {e}")
     for n in store.pending(limit=per_run):
+        folder, paths, text = make_post(n)
         try:
-            publish(*make_post(n))
+            publish(folder, paths, text)
         except Exception as e:                      # 인스타가 막으면 멈추고 지금까지 기록은 저장
             log.error(f"게시 중단: {e}")
+            if instagram.was_published(text):       # 오류가 나도 실제로는 올라간 경우 → 중복 방지
+                store.mark_posted(n)
             break
         store.mark_posted(n)
 
