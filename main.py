@@ -88,12 +88,17 @@ def run(per_run=0):                 # 당분간 요약 1개만. 안 막히면 1�
         log.info(f"게시 쉬는 중: {PAUSE_UNTIL}부터 다시 시작")
         return
     collect()
-    fresh = store.recent(hours=12)               # 이번 실행에서 새로 모은 공고만 (어제 모음과 겹치지 않게)
-    if fresh and not os.getenv("SKIP_DIGEST"):
+    items = store.digest_candidates(limit=10)     # 지금 접수 중인 중요 공고 (최근 소개한 건 제외)
+    if items and not os.getenv("SKIP_DIGEST"):
+        folder, paths, text = make_digest(items)
         try:
-            publish(*make_digest(fresh))
+            publish(folder, paths, text)
+            if not os.getenv("DRY_RUN"):
+                store.mark_digested(items)
         except Exception as e:
             log.error(f"요약 게시 실패: {e}")
+            if instagram.was_published(text):         # 오류가 나도 실제로 올라간 경우 → 같은 공고를 또 올리지 않게
+                store.mark_digested(items)
     for n in store.pending(limit=per_run):
         folder, paths, text = make_post(n)
         try:

@@ -15,7 +15,25 @@ from app.cardnews import (THEMES, GROUPS, classify, font, wrap, dday_label,
                           W, H, PAD, INK, GRAY, LINE, RED, WHITE)
 from app.models import Notice, display_title
 
-PER_PAGE = 6
+PER_PAGE = 5          # 한 장에 5건, 최대 2장(10건)
+MAX_ITEMS = 10
+
+# 창업자가 찾는 기준으로 묶기 (위에서부터 먼저 맞는 그룹). 제목에서 먼저 찾고, 없으면 분류·내용에서 찾음
+DIGEST_GROUPS = [
+    ("투자·액셀러레이팅", "A_네이비옐로", ["투자", "액셀러레이", "액셀러", "배치", "데모데이", "IR", "펀드", "VC"]),
+    ("인건비·인력", "C_그린라임", ["인건비", "인력", "인턴", "채용", "파견", "고용", "연구원"]),
+    ("입주공간", "C_그린라임", ["입주", "사무공간", "사무실", "오피스", "창업공간", "공유오피스", "임대"]),
+    ("자금·사업화", "B_블루화이트", ["사업화", "자금", "융자", "바우처", "R&D", "기술개발", "패키지", "지원금", "보조금", "창업자금"]),
+    ("교육·네트워크", "A_네이비옐로", []),
+]
+
+
+def digest_group(n):
+    for text in (n.title, n.category):               # 내용(summary)은 잡음이 많아 제외
+        for g in DIGEST_GROUPS:
+            if any(kw in (text or "") for kw in g[2]):
+                return g
+    return DIGEST_GROUPS[-1]
 HEADER = (20, 33, 61)
 HEADER_ACCENT = (255, 201, 60)
 PAGE_BG = (250, 249, 246)
@@ -26,10 +44,10 @@ def _group_color(g):
 
 
 def _sorted(notices: List[Notice]) -> List[Notice]:
-    """마감 빠른 6건만 골라서 그룹 → 마감 순으로 정렬 (한 장에 딱 맞게)."""
-    order = [g[0] for g in GROUPS]
-    notices = list(notices)[:PER_PAGE]                # 이미 중요도 순으로 들어옴
-    return sorted(notices, key=lambda n: (order.index(classify(n)[0]), n.end_date or date.max))
+    """최대 8건을 그룹 → 마감 순으로 정렬."""
+    order = [g[0] for g in DIGEST_GROUPS]
+    notices = list(notices)[:MAX_ITEMS]               # 이미 중요도 순으로 들어옴
+    return sorted(notices, key=lambda n: (order.index(digest_group(n)[0]), n.end_date or date.max))
 
 
 def short_title(n):
@@ -67,7 +85,7 @@ def _page(notices: List[Notice], page, total, today) -> Image.Image:
     current = None
     title_f, sub_f, badge_f = font(36, "bold"), font(30, "regular"), font(26, "bold")
     for n in notices:
-        g = classify(n)
+        g = digest_group(n)
         color = _group_color(g)
         if g[0] != current:                         # 그룹 제목
             current = g[0]
@@ -116,7 +134,7 @@ def text(notices: List[Notice], today=None) -> str:
     lines = [f"📌 {today.month}/{today.day}({wd}) 오늘의 알짜 창업공고", ""]
     current = None
     for n in _sorted(notices):
-        g = classify(n)
+        g = digest_group(n)
         if g[0] != current:
             current = g[0]
             lines.append(f"<{g[0]}>")
