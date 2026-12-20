@@ -56,7 +56,7 @@ def make_digest(notices):
     text = digest.caption(notices)
     (folder / "caption.txt").write_text(text, encoding="utf-8")
     (folder / "단톡방용.txt").write_text(digest.text(notices), encoding="utf-8")
-    log.info(f"  모음 게시물 생성 ({min(len(notices), digest.PER_PAGE)}건): {folder}")
+    log.info(f"  모음 게시물 생성 ({min(len(notices), digest.MAX_ITEMS)}건): {folder}")
     return folder, paths, text
 
 
